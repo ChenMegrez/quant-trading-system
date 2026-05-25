@@ -1,0 +1,42 @@
+system:
+  db_path: "data_cache/quant.db"
+  log_level: "INFO"
+  timezone: "Asia/Shanghai"
+
+data:
+  fetcher: "akshare"
+  tushare_token: "${TUSHARE_TOKEN}"
+  sync:
+    daily_kline_days: 10
+    stock_list_refresh_days: 7
+
+scheduling:
+  daily_sync_time: "15:30"
+  signal_generation_time: "15:35"
+  weekly_full_sync: "saturday 09:00"
+
+dashboard:
+  port: 8501
+  theme: "dark"
+
+ml:
+  enabled: false
+  xgb:
+    enabled: false
+    model_path: "data_cache/model_checkpoints/xgb_stock.pkl"
+  lgb:
+    enabled: false
+    model_path: "data_cache/model_checkpoints/lgb_ranker.pkl"
+  lstm:
+    enabled: false
+    model_path: "data_cache/model_checkpoints/lstm_trend.pt"
+  sentiment:
+    enabled: false
+    method: "keyword"
+
+backtesting:
+  default_initial_capital: 100000
+  default_start: "2024-01-01"
+  commission_rate_stock: 0.00025
+  stamp_tax: 0.001
+  slippage_bps: 1.0

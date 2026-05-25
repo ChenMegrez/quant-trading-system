@@ -1,0 +1,29 @@
+active_strategies:
+  - name: "double_low"
+    params:
+      max_price: 130
+      max_premium: 30
+      top_n: 10
+
+  - name: "ma_cross"
+    params:
+      fast: 20
+      slow: 60
+      min_volume_ratio: 1.2
+
+  - name: "momentum"
+    params:
+      lookback: 20
+      top_n: 15
+      skip_recent: 5
+
+  - name: "bollinger_reversion"
+    params:
+      period: 20
+      std_mult: 2.0
+
+  - name: "discount_conversion"
+    params:
+      max_premium: -3
+      min_volume_cb: 1000
+      require_in_conversion_period: true
